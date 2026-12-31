@@ -1,6 +1,7 @@
 # ContextRouter
 
-**Live Demo:** [https://swatiicfai.github.io/ContextRouter/](https://swatiicfai.github.io/ContextRouter/)
+**Live Demo:** [https://swatiicfai.github.io/ContextRouter/](https://swatiicfai.github.io/ContextRouter/)  
+**Demo Video:** [Watch on LinkedIn](https://www.linkedin.com/posts/swati-gupta-15289624_irys-ai-rag-ugcPost-7544462575527444480-36Dm/)
 
 **Interactive 3-axis router & unit-economics simulator for RAG, Long-Context AI, Prompt Caching, and Hybrid Retrieve-Then-Read architectures.**
 
