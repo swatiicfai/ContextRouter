@@ -1,5 +1,7 @@
 # ContextRouter
 
+**Live Demo:** [https://swatiicfai.github.io/ContextRouter/](https://swatiicfai.github.io/ContextRouter/)
+
 **Interactive 3-axis router & unit-economics simulator for RAG, Long-Context AI, Prompt Caching, and Hybrid Retrieve-Then-Read architectures.**
 
 Built for **IRYS Hackathon — Challenge 02: Build & Contribute** (companion open-source tool to the Challenge 01 research teardown *"The Effective Context Trap"*).
