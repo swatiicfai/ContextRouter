@@ -253,9 +253,19 @@ els.sampleText.addEventListener("input", () => {
 });
 
 els.applyTokensBtn.addEventListener("click", () => {
-  const est = Math.max(10000, Math.round(els.sampleText.value.length / 4 / 10000) * 10000);
-  els.corpusTokens.value = Math.min(5000000, est);
+  const chars = els.sampleText.value.length;
+  const rawTokens = Math.round(chars / 4);
+  if (rawTokens === 0) {
+    els.sampleTokenInfo.textContent = "Paste some text first to estimate tokens.";
+    return;
+  }
+  const snapped = Math.max(10000, Math.round(rawTokens / 10000) * 10000);
+  els.corpusTokens.value = Math.min(5000000, snapped);
   estimate();
+  els.sampleTokenInfo.textContent =
+    rawTokens < 10000
+      ? `Applied ~${rawTokens.toLocaleString()} tokens (set to 10,000 min)`
+      : `Applied ${snapped.toLocaleString()} tokens to Corpus Size!`;
 });
 
 // Initial render
