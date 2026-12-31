@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContextRouter — RAG vs. Long-Context vs. Hybrid Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div>
+        <div class="badge">Open Source &bull; IRYS Hackathon Challenge 02</div>
+        <h1>ContextRouter</h1>
+        <p class="tagline">Interactive 3-axis router &amp; unit-economics simulator for <strong>RAG</strong>, <strong>Long-Context AI</strong>, <strong>Prompt Caching</strong>, and <strong>Hybrid Retrieve-Then-Read</strong>.</p>
+      </div>
+      <div class="presets">
+        <span class="preset-label">Presets:</span>
+        <button class="preset-btn" data-preset="ma">M&amp;A Data Room</button>
+        <button class="preset-btn" data-preset="support">Support Chatbot</button>
+        <button class="preset-btn" data-preset="legal">Legal Contract Audit</button>
+        <button class="preset-btn" data-preset="docs">Live Product Docs</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Left Column: Inputs -->
+    <section class="panel inputs-panel">
+      <h2>1. Workload Inputs</h2>
+
+      <div class="field">
+        <label for="corpusTokens">
+          Corpus Size (tokens)
+          <span class="value" id="corpusTokensVal">250,000</span>
+        </label>
+        <input type="range" id="corpusTokens" min="10000" max="5000000" step="10000" value="250000" />
+        <div class="range-hints"><span>10k</span><span>500k</span><span>1M</span><span>5M</span></div>
+      </div>
+
+      <div class="field">
+        <label for="monthlyQueries">
+          Monthly Queries
+          <span class="value" id="monthlyQueriesVal">10,000</span>
+        </label>
+        <input type="range" id="monthlyQueries" min="100" max="200000" step="100" value="10000" />
+        <div class="range-hints"><span>100</span><span>50k</span><span>100k</span><span>200k</span></div>
+      </div>
+
+      <div class="field">
+        <label for="latencyBudget">
+          Max Latency Budget (TTFT seconds)
+          <span class="value" id="latencyBudgetVal">4.0s</span>
+        </label>
+        <input type="range" id="latencyBudget" min="0.5" max="30" step="0.5" value="4" />
+        <div class="range-hints"><span>0.5s (Real-time)</span><span>10s</span><span>30s (Async)</span></div>
+      </div>
+
+      <div class="field">
+        <label for="volatility">Corpus Volatility</label>
+        <select id="volatility">
+          <option value="static">Static (rarely changes &mdash; high cache hit)</option>
+          <option value="daily" selected>Moderate (updated daily)</option>
+          <option value="realtime">Real-time (constant updates &mdash; low cache hit)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="queryShape">Query Shape</label>
+        <select id="queryShape">
+          <option value="lookup">Single-fact lookup (FAQ / exact answer)</option>
+          <option value="synthesis" selected>Cross-doc synthesis / contradiction check</option>
+          <option value="mixed">Mixed workload (70% lookup, 30% synthesis)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="sampleText">Optional: Estimate Tokens From Sample Text</label>
+        <textarea id="sampleText" rows="3" placeholder="Paste any text here to estimate its token count (~4 chars/token) and plug it in..."></textarea>
+        <div class="token-est-row">
+          <span id="sampleTokenInfo">0 chars &asymp; 0 tokens</span>
+          <button type="button" class="secondary-btn" id="applyTokensBtn">Use as Corpus Size</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Recommendation & Visuals -->
+    <section class="results-col">
+      <div class="rec-card" id="recCard">
+        <div class="rec-label">Recommended Architecture</div>
+        <div class="rec-title" id="recTitle">Hybrid Retrieve-Then-Read</div>
+        <p class="rec-reason" id="recReason"></p>
+        <div class="rec-tags" id="recTags"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="rotRisk">Medium</div>
+          <div class="stat-label">Middle-Context Rot Risk</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="bestMonthlyCost">$0</div>
+          <div class="stat-label">Est. Monthly Cost (Best Fit)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="estSavings">0%</div>
+          <div class="stat-label">Savings vs. Uncached Long-Context</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>2. Monthly Cost Comparison (USD)</h2>
+        <div id="costBars" class="bars"></div>
+        <p class="footnote">Estimates use illustrative blended rates: RAG ($0.015/query avg), Long-Context uncached ($3/1M in, 2x tier above 200k), Prompt Caching (75% discount on cache hits scaled by volatility), Hybrid Retrieve-Then-Read (30k-token chapter retrieval).</p>
+      </div>
+
+      <div class="panel">
+        <h2>3. Side-by-Side Architecture Matrix</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Architecture</th>
+                <th>Monthly Cost</th>
+                <th>Est. TTFT</th>
+                <th>Cross-Doc Quality</th>
+                <th>Infra Effort</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>Built for the IRYS Hackathon &bull; Challenge 02: Build &amp; Contribute &bull; MIT License</span>
+    <span>Pairs with Challenge 01 report: <em>The Effective Context Trap</em></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
